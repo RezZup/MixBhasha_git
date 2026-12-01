@@ -624,26 +624,31 @@ def run_final_evaluation(root: Path, *, evaluate_once: bool) -> dict[str, Any]:
     }
 
     labels = test["label"].to_numpy(dtype=int)
+    # Use candidate IDs directly as probability-dictionary keys to prevent
+    # label/key mismatches in final metrics and confusion matrices.
     candidate_definitions = (
         (
             "original_tfidf_svm",
             "Original TF-IDF + SVM",
-            SVM_NAME,
             ORIGINAL_SVM_VALIDATION_F1,
         ),
         (
             "ensemble_svm_75_hing_roberta_25",
             "75% SVM + 25% HingRoBERTa",
-            "ensemble_svm_75_roberta_25",
             ENSEMBLE_VALIDATION_F1,
         ),
     )
+    candidate_keys = {candidate_id for candidate_id, _, _ in candidate_definitions}
+    if set(test_probabilities) != candidate_keys:
+        raise RuntimeError(
+            "Frozen candidate IDs do not match the prediction dictionary keys."
+        )
     metrics_rows = []
     candidates = []
-    for candidate_id, label, probability_key, validation_f1 in candidate_definitions:
+    for candidate_id, label, validation_f1 in candidate_definitions:
         metrics, per_class, matrix = _evaluate_predictions(
             labels,
-            test_probabilities[probability_key],
+            test_probabilities[candidate_id],
         )
         per_class.insert(0, "candidate", candidate_id)
         metrics_rows.append(
