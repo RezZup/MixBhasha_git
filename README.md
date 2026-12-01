@@ -100,6 +100,29 @@ The v5 Colab notebook includes a separate, no-retraining label-quality investiga
 
 Aggregate JSON/Markdown are written to `reports/sentiment_raw_label_quality/`; the manual-review CSV containing raw text is written only to ignored `private_analysis/sentiment_raw_label_review_PRIVATE.csv`. Keep that CSV, reviewer notes, and all source posts private. Review and adjudicate manually before proposing any training-only corrections; preserve original labels and all validation/test labels.
 
+#### Independent second-annotator batch
+
+The second-annotator workflow selects exactly 69 changed-label records and 4 unresolved/ambiguous records from the private first-review CSV. Copy `sentiment_raw_label_review_PRIVATE_reviewed_90.csv` into `private_analysis/` (or keep it at a private path) and prepare the blinded CSV:
+
+```powershell
+python tools\prepare_second_sentiment_review.py `
+  --input "private_analysis\sentiment_raw_label_review_PRIVATE_reviewed_90.csv" `
+  --output "private_analysis\sentiment_raw_second_annotator_PRIVATE.csv"
+```
+
+Give the reviewer only that output CSV and this codebook: **0 = negative, 1 = neutral, 2 = positive**. They should fill `second_review_label` and optional `second_review_notes`, leaving `review_id` and `text` unchanged. The blinded CSV includes opaque stable IDs and text only; it omits original labels, first-review labels/notes, model predictions, and confidence values. Keep both files out of GitHub.
+
+After receiving the completed CSV under a distinct filename, compare annotations and write aggregate-only reports inside the ignored private directory:
+
+```powershell
+python tools\compare_sentiment_reviews.py `
+  --input "private_analysis\sentiment_raw_label_review_PRIVATE_reviewed_90.csv" `
+  --second-review "private_analysis\sentiment_raw_second_annotator_COMPLETED_PRIVATE.csv" `
+  --output-dir "private_analysis"
+```
+
+Agreement and Cohen's kappa use cases with both reviewers' labels; the four ambiguous cases have no first-review label and are excluded from paired agreement, but their second-review completion count is reported. The report writes a confusion matrix and aggregate JSON/Markdown without text or row-level labels. Neither script changes the input CSV or training/validation/test data, retrains a model, or evaluates the test set. Colab/Drive execution cells for preparing and comparing this batch are included in the v5 notebook.
+
 ## Historical v4 numbers (NOT v5 targets achieved)
 
 | v4 measurement | Value |

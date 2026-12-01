@@ -30,6 +30,7 @@ run_outputs/
 *.bin
 *_PRIVATE.csv
 *PRIVATE.zip
+sentiment_raw_label_review_PRIVATE_reviewed_90.csv
 
 # Large auto-generated artifacts / local backups
 *.zip
