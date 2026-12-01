@@ -9,6 +9,7 @@
 
 ## Experimental protocol
 - Fixed dataset provenance and label mappings in data_audit.json; training-only label conflict cleaning.
+- Before the next `sentiment_raw` training run, audit training-label quality with the v5 training-only review script; inspect neutral and other suspicious labels manually, preserve source labels, and make no automatic corrections.
 - Freeze train/val/test text keys and seed=42; repeat best candidates with seeds 43/44 using separate roots (same fixed split).
 - All classification metrics: macro-F1 (primary), class precision/recall/F1, accuracy, balanced accuracy; binary additionally AP/PR-AUC and positive recall/precision.
 - Train-only calibrated SVM; no calibration claims for raw neural probabilities. Validation-only threshold tuning for binary tasks; report threshold.

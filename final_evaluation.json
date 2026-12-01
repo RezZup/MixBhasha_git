@@ -1,0 +1,366 @@
+{
+  "task": "cyberbullying7",
+  "dataset_source": "MC-Hinglish1.0 all 7 categories; derived binary supported but separately named",
+  "seed": 42,
+  "class_mapping": {
+    "0": "not_cyberbullying",
+    "1": "age",
+    "2": "gender",
+    "3": "religion",
+    "4": "mockery",
+    "5": "abusive",
+    "6": "offensive"
+  },
+  "protocol": {
+    "evaluate_once": true,
+    "training_performed": false,
+    "tuning_performed": false,
+    "test_based_model_selection": false,
+    "frozen_candidate_count": 2,
+    "test_data_write_performed": false,
+    "raw_test_text_exported": false,
+    "row_level_test_predictions_exported": false
+  },
+  "sample_counts": {
+    "test": 1000,
+    "training_rows_loaded_for_saved_split_fingerprint_only": true,
+    "validation_rows_loaded_for_frozen_candidate_verification": 879
+  },
+  "reproducibility": {
+    "python_version": "3.13.18",
+    "numpy_version": "2.4.6",
+    "pandas_version": "2.2.3",
+    "sklearn_version": "1.6.1",
+    "split_sha256": "9f77c51d6f354a3aa6421325cac8f67992421d2c253fb9acd8b44c7922945c50",
+    "test_csv_sha256": "dc086037006c634e4dfbfdde653dfd383ac18be10d7b6aeb38de9e8a7bee6fb3",
+    "test_csv_unchanged": true,
+    "current_data_matches_saved_split_fingerprint": true,
+    "prior_on_disk_test_result_marker_found": false,
+    "test_labels_inspected_for_final_metrics": true,
+    "frozen_model_artifacts_unchanged": true
+  },
+  "ensemble_definition": {
+    "method": "seven-class probability average",
+    "weights": {
+      "tfidf_svm": 0.75,
+      "hing_roberta_mixed": 0.25
+    },
+    "hing_roberta_max_length": 128,
+    "prediction": "argmax of weighted class probabilities"
+  },
+  "svm_version_reconciliation": {
+    "resolved": true,
+    "candidate_used": "models/cyberbullying7/tfidf_svm/model.joblib",
+    "optimization_report": "/content/drive/MyDrive/MixBhasha_V5_seed42/experiments/cyberbullying7_svm_optimization/optimization_report.json",
+    "original_svm_artifact_sha256": {
+      "model.joblib": "2b48513ae9e091b850dbf5ac32261e3023d045e7f0e228b1e96b1f54eb9a6e8b",
+      "validated.json": "e181d509ff98501057e6d9401521ce12edda86ce1e44dbcd5ee80c17363eb59f",
+      "validation_probabilities.npz": "45fb092dda8392070b6e2666fa8a9178efee9c96b093817b73c94e0bedc7fd02"
+    },
+    "optimization_report_baseline_f1": 0.8127287276575729,
+    "original_model_metadata": {
+      "task": "cyberbullying7",
+      "model": "tfidf_svm",
+      "split_sha256": "9f77c51d6f354a3aa6421325cac8f67992421d2c253fb9acd8b44c7922945c50",
+      "seed": 42,
+      "epochs_lstm": 7,
+      "epochs_hf": 3,
+      "max_len": 128,
+      "architecture_version": "v5.0"
+    },
+    "original_validation_f1": 0.8127287276575729,
+    "saved_validation_probabilities_match_model": true,
+    "optimized_svm_artifact_used": false,
+    "optimized_svm_artifact_excluded": "/content/drive/MyDrive/MixBhasha_V5_seed42/experiments/cyberbullying7_svm_optimization/optimized_svm.joblib",
+    "resolution": "The 0.8127 candidate is the original tfidf_svm model artifact, not the separately optimized SVM artifact. Its loaded-model validation probabilities match the saved predictions and the optimization report's baseline entry.",
+    "ensemble_validation_f1": 0.8259228449980798
+  },
+  "candidates": [
+    {
+      "id": "original_tfidf_svm",
+      "label": "Original TF-IDF + SVM",
+      "validation_macro_f1": 0.8127,
+      "test_metrics": {
+        "n": 1000,
+        "accuracy": 0.728,
+        "macro_f1": 0.7104142159225769,
+        "weighted_f1": 0.7190980032372161,
+        "macro_precision": 0.7140002405764617,
+        "macro_recall": 0.7161501945761518
+      },
+      "per_class_metrics": [
+        {
+          "label_id": 0,
+          "label": "not_cyberbullying",
+          "precision": 0.7586206896551724,
+          "recall": 0.88,
+          "f1": 0.8148148148148148,
+          "support": 200
+        },
+        {
+          "label_id": 1,
+          "label": "age",
+          "precision": 0.8529411764705882,
+          "recall": 0.8992248062015504,
+          "f1": 0.8754716981132076,
+          "support": 129
+        },
+        {
+          "label_id": 2,
+          "label": "gender",
+          "precision": 0.7142857142857143,
+          "recall": 0.8156028368794326,
+          "f1": 0.7615894039735099,
+          "support": 141
+        },
+        {
+          "label_id": 3,
+          "label": "religion",
+          "precision": 0.8208955223880597,
+          "recall": 0.8396946564885496,
+          "f1": 0.8301886792452831,
+          "support": 131
+        },
+        {
+          "label_id": 4,
+          "label": "mockery",
+          "precision": 0.45652173913043476,
+          "recall": 0.33070866141732286,
+          "f1": 0.3835616438356164,
+          "support": 127
+        },
+        {
+          "label_id": 5,
+          "label": "abusive",
+          "precision": 0.7857142857142857,
+          "recall": 0.5945945945945946,
+          "f1": 0.676923076923077,
+          "support": 148
+        },
+        {
+          "label_id": 6,
+          "label": "offensive",
+          "precision": 0.6090225563909775,
+          "recall": 0.6532258064516129,
+          "f1": 0.6303501945525292,
+          "support": 124
+        }
+      ],
+      "confusion_matrix": [
+        [
+          176,
+          4,
+          6,
+          2,
+          3,
+          0,
+          9
+        ],
+        [
+          0,
+          116,
+          3,
+          1,
+          5,
+          0,
+          4
+        ],
+        [
+          7,
+          5,
+          115,
+          2,
+          3,
+          1,
+          8
+        ],
+        [
+          2,
+          2,
+          4,
+          110,
+          1,
+          6,
+          6
+        ],
+        [
+          26,
+          6,
+          17,
+          5,
+          42,
+          15,
+          16
+        ],
+        [
+          13,
+          1,
+          9,
+          11,
+          17,
+          88,
+          9
+        ],
+        [
+          8,
+          2,
+          7,
+          3,
+          21,
+          2,
+          81
+        ]
+      ]
+    },
+    {
+      "id": "ensemble_svm_75_hing_roberta_25",
+      "label": "75% SVM + 25% HingRoBERTa",
+      "validation_macro_f1": 0.8259,
+      "test_metrics": {
+        "n": 1000,
+        "accuracy": 0.758,
+        "macro_f1": 0.7359033548638475,
+        "weighted_f1": 0.7468071890671981,
+        "macro_precision": 0.7379914987749004,
+        "macro_recall": 0.7419601733103919
+      },
+      "per_class_metrics": [
+        {
+          "label_id": 0,
+          "label": "not_cyberbullying",
+          "precision": 0.7857142857142857,
+          "recall": 0.935,
+          "f1": 0.8538812785388128,
+          "support": 200
+        },
+        {
+          "label_id": 1,
+          "label": "age",
+          "precision": 0.8787878787878788,
+          "recall": 0.8992248062015504,
+          "f1": 0.8888888888888888,
+          "support": 129
+        },
+        {
+          "label_id": 2,
+          "label": "gender",
+          "precision": 0.7763975155279503,
+          "recall": 0.8865248226950354,
+          "f1": 0.8278145695364238,
+          "support": 141
+        },
+        {
+          "label_id": 3,
+          "label": "religion",
+          "precision": 0.8368794326241135,
+          "recall": 0.9007633587786259,
+          "f1": 0.8676470588235294,
+          "support": 131
+        },
+        {
+          "label_id": 4,
+          "label": "mockery",
+          "precision": 0.45652173913043476,
+          "recall": 0.33070866141732286,
+          "f1": 0.3835616438356164,
+          "support": 127
+        },
+        {
+          "label_id": 5,
+          "label": "abusive",
+          "precision": 0.792,
+          "recall": 0.668918918918919,
+          "f1": 0.7252747252747253,
+          "support": 148
+        },
+        {
+          "label_id": 6,
+          "label": "offensive",
+          "precision": 0.6396396396396397,
+          "recall": 0.5725806451612904,
+          "f1": 0.6042553191489362,
+          "support": 124
+        }
+      ],
+      "confusion_matrix": [
+        [
+          187,
+          2,
+          4,
+          2,
+          2,
+          0,
+          3
+        ],
+        [
+          0,
+          116,
+          4,
+          1,
+          4,
+          0,
+          4
+        ],
+        [
+          4,
+          4,
+          125,
+          2,
+          2,
+          0,
+          4
+        ],
+        [
+          1,
+          2,
+          2,
+          118,
+          1,
+          3,
+          4
+        ],
+        [
+          28,
+          4,
+          16,
+          4,
+          42,
+          16,
+          17
+        ],
+        [
+          10,
+          1,
+          5,
+          12,
+          13,
+          99,
+          8
+        ],
+        [
+          8,
+          3,
+          5,
+          2,
+          28,
+          7,
+          71
+        ]
+      ]
+    }
+  ],
+  "artifacts": [
+    ".evaluation_started.lock",
+    "confusion_matrix_ensemble_svm_75_hing_roberta_25.csv",
+    "confusion_matrix_ensemble_svm_75_hing_roberta_25.png",
+    "confusion_matrix_ensemble_svm_75_hing_roberta_25.svg",
+    "confusion_matrix_original_tfidf_svm.csv",
+    "confusion_matrix_original_tfidf_svm.png",
+    "confusion_matrix_original_tfidf_svm.svg",
+    "final_evaluation.json",
+    "final_evaluation.md",
+    "final_metrics.csv",
+    "final_per_class_metrics.csv"
+  ],
+  "output_directory": "/content/drive/MyDrive/MixBhasha_V5_seed42/experiments/cyberbullying7_final_test"
+}

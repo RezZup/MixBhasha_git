@@ -36,6 +36,8 @@ This release contains **source code and user-reported v5 aggregate validation me
 
 These are **validation scores**, not blind final test scores or published benchmark state of the art. Different task scores **must not be directly compared**. The original `sentiment_raw` holdout had been evaluated earlier during development (macro-F1 ~0.6641 for the selected HingRoBERTa), so it is **not a fresh blind evaluation** for later sentiment improvements.
 
+The two frozen `cyberbullying7` candidates were subsequently evaluated once on the final test split. Their test accuracy/macro-F1 were 0.7280/0.7104 for the original TF-IDF + SVM and 0.7580/0.7359 for the 75% SVM + 25% HingRoBERTa ensemble. These test results are separate from the validation table above; see the [full final evaluation report](docs/audits/cyberbullying7/final_test_evaluation.md) for per-class metrics, confusion matrices, and the validation-to-test performance drop.
+
 **Error review (cyberbullying):** We manually audited **60 selected SVM validation mistakes** (20 each from offensive, abusive and mockery). Reviewer-assigned reasons: **27 category confusion**, **19 slang**, 7 sarcasm, 4 context, 2 other, 1 spelling. Original annotation flags: **27 suspected questionable**, 21 unclear, 12 no. These are **not confirmed annotation errors**, and the rates cannot be extrapolated beyond this deliberately difficult subset. HingRoBERTa matched the original label on 20/60, Bi-LSTM on 19/60; at least one model matched on 30/60. This does not imply an ensemble can automatically recover those cases. See the [public error audit, charts and safe aggregate data](docs/audits/cyberbullying7/cyberbullying7_error_audit.md). Reproduce it using `python tools/analyze_error_review.py --input /path/to/PRIVATE_review.csv --output docs/audits/cyberbullying7`. **Raw posts and reviewer notes are excluded from GitHub.**
 
 ### Reproduce and visualize results
@@ -91,6 +93,12 @@ For deep-learning comparisons, use the same data splits, class order, validation
 - `propose_validation_ensemble` uses **only** validation predictions, and requires >=1 percentage-point improvement over the best single model to create an ensemble candidate. Do not treat small improvements as independently verified.
 - For **binary** classification, threshold is tuned on validation macro-F1; always inspect positive precision, positive recall and PR-AUC. Raw probabilities are not calibrated for transformer/BiLSTM; the LinearSVM uses cross-validated sigmoid calibration on training data only.
 - `test_locked` only evaluates after validation lock and refuses to replace existing test JSON.
+
+### Training-label review for `sentiment_raw`
+
+The v5 Colab notebook includes a separate, no-retraining label-quality investigation for the raw-text sentiment training split. Run `python tools/audit_sentiment_raw_labels.py --root /path/to/MixBhasha_V5_seed42` after confirming the existing split fingerprint. It checks duplicate-label conflicts, text-quality and cross-label similarity cues, and (when matching saved checkpoints exist) model predictions on training texts only. In-sample model signals are review prompts, not evaluation metrics. The audit never reads validation/test split files, changes labels, or retrains models.
+
+Aggregate JSON/Markdown are written to `reports/sentiment_raw_label_quality/`; the manual-review CSV containing raw text is written only to ignored `private_analysis/sentiment_raw_label_review_PRIVATE.csv`. Keep that CSV, reviewer notes, and all source posts private. Review and adjudicate manually before proposing any training-only corrections; preserve original labels and all validation/test labels.
 
 ## Historical v4 numbers (NOT v5 targets achieved)
 
